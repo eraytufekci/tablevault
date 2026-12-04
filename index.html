@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableVault — Export Web Tables to Excel (.xlsx), CSV &amp; JSON</title>
+  <meta name="description" content="Extract any webpage HTML or ARIA table 100% locally to styled Excel (.xlsx), multi-sheet workbooks, CSV, JSON, and Markdown. Zero subscriptions. By ErAI Studio." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <style>
+    :root { --bg:#0b1120; --surface:#111827; --border:#263248; --text:#f1f5f9; --muted:#94a3b8; --emerald:#10b981; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; line-height:1.6; }
+    a { color:#6ee7b7; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:1020px; margin:0 auto; padding:0 24px; }
+    nav { border-bottom:1px solid var(--border); padding:18px 0; background:rgba(11,17,32,0.85); position:sticky; top:0; backdrop-filter:blur(10px); z-index:20; }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:18px; color:#fff; text-decoration:none; }
+    .brand img { width:34px; height:34px; border-radius:8px; }
+    .nav-links { display:flex; gap:22px; font-size:14px; }
+    .nav-links a { color:var(--muted); }
+    .hero { padding:68px 0 48px; text-align:center; }
+    .pill { display:inline-flex; padding:6px 14px; border-radius:999px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); color:#34d399; font-size:13px; font-weight:600; margin-bottom:20px; }
+    h1 { font-size:clamp(32px,5vw,52px); font-weight:800; line-height:1.12; max-width:780px; margin:0 auto 18px; color:#fff; }
+    .hero-sub { font-size:18px; color:var(--muted); max-width:660px; margin:0 auto 30px; }
+    .cta-row { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-bottom:44px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; border-radius:10px; font-weight:700; font-size:15px; text-decoration:none !important; }
+    .btn-pro { background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%); color:#0b1120; }
+    .btn-outline { background:var(--surface); border:1px solid var(--border); color:var(--text); }
+    .hero-img-wrap { border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:0 24px 60px rgba(0,0,0,0.55); }
+    .hero-img-wrap img { display:block; width:100%; height:auto; }
+    section { padding:56px 0; }
+    h2 { font-size:28px; font-weight:800; text-align:center; margin-bottom:12px; color:#fff; }
+    .section-sub { text-align:center; color:var(--muted); max-width:620px; margin:0 auto 36px; font-size:15.5px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; }
+    .card h3 { font-size:17px; font-weight:700; margin-bottom:8px; color:#fff; }
+    .card p { font-size:14px; color:var(--muted); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; max-width:780px; margin:0 auto; }
+    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:14px; }
+    .price-card.featured { border-color:rgba(245,158,11,0.6); background:linear-gradient(180deg,rgba(245,158,11,0.08) 0%,var(--surface) 45%); }
+    .price-tier { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#6ee7b7; }
+    .price-card.featured .price-tier { color:#fbbf24; }
+    .price-amount { font-size:38px; font-weight:800; color:#fff; }
+    .price-amount span { font-size:15px; font-weight:500; color:var(--muted); }
+    .check-list { list-style:none; display:flex; flex-direction:column; gap:9px; font-size:14px; color:#e2e8f0; margin-bottom:10px; }
+    .check-list li::before { content:"✓ "; color:var(--emerald); font-weight:800; }
+    footer { border-top:1px solid var(--border); padding:32px 0; margin-top:24px; color:var(--muted); font-size:13.5px; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .footer-links { display:flex; gap:20px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon128.png" alt="TableVault logo" />
+        <span>TableVault</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="pill">100% Local in Browser • Zero Subscriptions • Native Excel (.xlsx)</div>
+      <h1>Export Any Web Table to Excel in One Click.</h1>
+      <p class="hero-sub">
+        Extract HTML and ARIA data tables from any webpage with clean <code>colspan</code>/<code>rowspan</code> handling into styled Excel (<code>.xlsx</code>), multi-sheet workbooks, UTF-8 CSV, JSON, or Markdown.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-pro" href="https://buy.polar.sh/polar_cl_aLbEoUrjtzyGrB0JETKogYWk9BAkV2CD1ohpZ3ynBvh" target="_blank" rel="noopener noreferrer">
+          Get TableVault Pro — $12.99 One-Time
+        </a>
+        <a class="btn btn-outline" href="#pricing">Compare Free vs. Pro</a>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="assets/screenshot-hero-1280x800.png" alt="TableVault Web Table to Excel Exporter Preview" />
+      </div>
+    </header>
+
+    <section id="features">
+      <h2>Built for Analysts, Finance Teams &amp; Developers</h2>
+      <p class="section-sub">Stop paying yearly subscriptions or fighting broken copy-paste formatting.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Native Styled Excel (.xlsx)</h3>
+          <p>Generates real OpenXML <code>.xlsx</code> spreadsheets locally with bold frozen headers, auto-fitted columns, numeric cells, and autofilters.</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Sheet All-Tables Export</h3>
+          <p>Export every table on a webpage into one clean multi-sheet Excel workbook in a single click — ideal for financial and research pages.</p>
+        </div>
+        <div class="card">
+          <h3>Accurate Colspan &amp; Rowspan</h3>
+          <p>Properly unrolls merged HTML cells and supports modern ARIA <code>role="table"</code> and <code>role="grid"</code> data tables.</p>
+        </div>
+        <div class="card">
+          <h3>Live Page Highlighter</h3>
+          <p>Instantly highlight and scroll to any detected table directly on the page before exporting so you always pick the right data.</p>
+        </div>
+        <div class="card">
+          <h3>Column Picker &amp; Row Filter</h3>
+          <p>Uncheck noisy columns or filter rows by keyword right inside the popup before downloading Excel, CSV, or JSON.</p>
+        </div>
+        <div class="card">
+          <h3>100% Private &amp; On-Demand</h3>
+          <p>Only scans the active tab when you click the TableVault icon. Zero cloud servers, zero analytics, and zero background scraping.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>One-Time Pricing. No Recurring Subscriptions.</h2>
+      <p class="section-sub">Copy to Excel/Sheets, CSV, and Markdown are free forever. Unlock native Excel (.xlsx) &amp; multi-sheet workbooks once.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Free Forever</div>
+          <div class="price-amount">$0 <span>/ forever</span></div>
+          <ul class="check-list">
+            <li>1-click Copy for Excel &amp; Google Sheets (TSV)</li>
+            <li>Download clean UTF-8 BOM <code>.csv</code> files</li>
+            <li>Copy clean GitHub / Notion Markdown tables</li>
+            <li>HTML + ARIA table scanner &amp; page highlighter</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">TableVault Pro</div>
+          <div class="price-amount">$12.99 <span>one-time</span></div>
+          <ul class="check-list">
+            <li><strong>Native Styled Excel (<code>.xlsx</code>)</strong> export</li>
+            <li><strong>Multi-Sheet Workbook</strong> (all tables on page at once)</li>
+            <li><strong>Structured JSON</strong> export keyed by headers</li>
+            <li><strong>Column Picker &amp; Live Row Filter</strong></li>
+            <li>Lifetime license for up to 5 browsers (via Polar.sh)</li>
+          </ul>
+          <a class="btn btn-pro" href="https://buy.polar.sh/polar_cl_aLbEoUrjtzyGrB0JETKogYWk9BAkV2CD1ohpZ3ynBvh" target="_blank" rel="noopener noreferrer">
+            Buy Lifetime License — $12.99
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 ErAI Studio — TableVault</div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://buy.polar.sh/polar_cl_aLbEoUrjtzyGrB0JETKogYWk9BAkV2CD1ohpZ3ynBvh" target="_blank" rel="noopener noreferrer">Buy Pro</a>
+        <a href="https://github.com/eraytufekci/tablevault" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
